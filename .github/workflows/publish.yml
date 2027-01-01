@@ -1,0 +1,33 @@
+name: Publish to PyPI
+
+# Runs only on a published GitHub release or manual dispatch.
+# Do not publish until the maintainer is ready; requires PYPI_TOKEN secret.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build package
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+          twine check dist/*
+      - name: Test import
+        run: |
+          python -c "from discordpy_voice_command import VoiceCommands; v=VoiceCommands(); assert v.language=='hinglish'; print('import ok', v.language)"
+      - name: Publish to PyPI
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
+        run: twine upload dist/*
