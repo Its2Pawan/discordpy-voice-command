@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discordpy-voice-command"
+version = "1.1.2027"
+description = "Real-time Discord.py voice commands using Telegram TinyASR - Hindi Hinglish English"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pawan Kumar", email = "pawankumar@its2pawan.online" }]
+keywords = ["discord", "discord-py", "voice-command", "tinyasr", "speech-to-text", "hindi", "hinglish", "python"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+  "tinyasr",
+  "huggingface_hub",
+  "discord.py[voice]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/Its2Pawan/discordpy-voice-command"
+Repository = "https://github.com/Its2Pawan/discordpy-voice-command"
+Issues = "https://github.com/Its2Pawan/discordpy-voice-command/issues"
+Sponsor = "https://github.com/sponsors/Its2Pawan"
+
+[tool.setuptools.packages.find]
+include = ["discordpy_voice_command*"]
