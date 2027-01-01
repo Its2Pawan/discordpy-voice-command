@@ -1,0 +1,25 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (no heavy ASR deps for import test)
+        run: |
+          python -m pip install --upgrade pip pytest build
+          python -m pip install -e . --no-deps
+      - name: Test import
+        run: python -c "from discordpy_voice_command import VoiceCommands; v=VoiceCommands(); assert v.language=='hinglish'; print('import ok', v.language)"
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Build package
+        run: python -m build
