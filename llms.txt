@@ -1,0 +1,30 @@
+# discordpy-voice-command
+
+> Real-time Discord.py voice commands using Telegram TinyASR - Hindi Hinglish English.
+
+Version: 1.1.2027
+Repository: https://github.com/Its2Pawan/discordpy-voice-command
+Install: pip install discordpy-voice-command
+Dependencies: tinyasr, huggingface_hub, discord.py[voice]
+Topics: discord, discord-py, voice-command, tinyasr, speech-to-text, hindi, hinglish, python
+
+## Usage
+from discordpy_voice_command import VoiceCommands
+voice = VoiceCommands()  # language="hinglish" by default
+
+@voice.on("gana chalao")
+async def play(ctx, text): ...
+
+result = await voice.aprocess_file("command.wav", ctx)
+text = voice.transcribe("command.wav")
+result = voice.process_file("command.wav")
+
+## Docs
+- README.md: install and usage for humans
+- AGENT.md: instructions for AI coding agents
+- pyproject.toml: package metadata (name discordpy-voice-command, version 1.1.2027)
+- discordpy_voice_command/__init__.py: VoiceCommands.on / process_file / transcribe
+
+## Sponsor
+https://github.com/sponsors/Its2Pawan
+https://its2pawan.online
